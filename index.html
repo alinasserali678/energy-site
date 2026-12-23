@@ -6,7 +6,7 @@
 <title>طاقة الغد</title>
 <meta name="claude:search" content="موقع تعليمي عربي عن الطاقة المتجددة وغير المتجددة بتصميم كحلي وذهبي. يشرح مصادر الطاقة وأرقام مصر والعالم، وفيه حاسبة شمسية وأسئلة تدريبية ومسابقة بمؤقت ونقاط بين الطلاب.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
 /* كحلي ليلي + ذهب الشمس + أخضر متجدد + نحاسي للأحفوري */
 :root{color-scheme:dark;--bg:#07111f;--bg2:#0c1a2e;--line:#d9b36a33;--gold:#e5bd6c;--gold2:#fff0c2;--green:#4fd1a5;--ember:#e8855b;--text:#eef2f7;--mute:#a7b4c6;--d:'Reem Kufi','Tajawal',sans-serif;--b:'Tajawal',Tahoma,sans-serif}
@@ -46,24 +46,36 @@ section{max-width:1120px;margin:0 auto;padding:80px 16px 0}
 .card svg{width:44px;height:44px;fill:none;stroke:var(--green);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .old svg{stroke:var(--ember)}
 </style>
+<style>
+#prog{position:fixed;top:0;right:0;height:3px;width:100%;transform-origin:right;transform:scaleX(0);background:linear-gradient(90deg,var(--green),var(--gold));z-index:20}
+.globe{max-width:560px;margin:34px auto 0}.globe canvas{width:100%;aspect-ratio:1;touch-action:pan-y;cursor:grab;display:block}
+#gi{color:var(--gold2);font:700 22px var(--d);min-height:44px}
+.card{transform-style:preserve-3d;will-change:transform}
+.card.tap{cursor:pointer}.card.tap::after{content:"اضغط للتفاصيل";display:block;margin-top:12px;color:var(--green);font-size:14px;font-weight:800}
+.card.tap svg{transform:translateZ(40px);transition:transform .6s}.card.tap:hover svg{transform:translateZ(60px) rotateY(360deg)}
+dialog{margin:auto;width:min(520px,92vw);background:linear-gradient(160deg,#17304f,var(--bg2));color:var(--text);border:1px solid var(--gold);border-radius:22px;padding:28px;text-align:center}
+dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}
+dialog[open]{animation:flip .6s}@keyframes flip{from{transform:perspective(900px) rotateY(80deg) scale(.7)}}
+dialog h3{color:var(--gold);font-size:28px}
+.btn,.opts button{position:relative;overflow:hidden}
+.rip{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:#fff8;pointer-events:none;animation:rip .6s forwards}@keyframes rip{to{transform:scale(18);opacity:0}}
+.bit{position:fixed;top:-12px;width:9px;height:14px;z-index:30;pointer-events:none;animation:fall 2.2s ease-in forwards}@keyframes fall{to{transform:translate3d(var(--x),105vh,0) rotateX(720deg) rotateZ(360deg)}}
+.bar i{transform-origin:right;animation:grow 1.2s both;animation-timeline:view();animation-range:entry 0% cover 30%}@keyframes grow{from{transform:scaleX(.05)}}
+.roof{grid-column:1/-1;perspective:800px;overflow:hidden;padding:20px 0 34px}
+#roof{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;max-width:440px;margin:auto;transform:rotateX(52deg) rotateZ(-12deg);transform-style:preserve-3d}
+#roof i{aspect-ratio:2/3;border:1px solid var(--green);border-radius:3px;background:linear-gradient(135deg,#2a6fa8,#0d2c4d 60%,#3f8fc9);box-shadow:-5px 9px 8px #0008;animation:pop .5s both}@keyframes pop{from{transform:translateZ(90px);opacity:0}}
+</style>
+<div id="prog"></div>
 <nav aria-label="أقسام الموقع"><b>طاقة الغد</b><a href="#intro">المقدمة</a><a href="#non">غير المتجددة</a><a href="#ren">المتجددة</a><a href="#compare">المقارنة</a><a href="#world">الأرقام</a><a href="#egypt">مصر</a><a href="#countries">الدول</a><a href="#calc">الحاسبة</a><a href="#quiz">الأسئلة</a><a href="#contest">المسابقة</a></nav>
 
-<header>
+<header><div class="hero"><div class="copy">
 <h1>طاقة الغد تبدأ اليوم</h1>
 <p>رحلة في عالم الطاقة المتجددة وغير المتجددة: من الفحم والبترول إلى شمس أسوان ورياح خليج السويس.</p>
 <div style="display:inline-block;border-block:1px solid var(--line);padding:10px 26px;margin-bottom:20px;color:var(--gold2)"><div style="font-weight:800">إعداد الطالبين: إسلام ناصر علي · محمد خالد علي</div><div>مدرسة الشهيد عبدالله أبو زيد</div></div><br>
 <a class="btn fill" href="#contest">ابدأ المسابقة</a><a class="btn" href="#intro">استكشف الموضوع</a>
-<svg class="scene" viewBox="0 0 1000 280" role="img" aria-label="رسم لشمس وتوربينات رياح وألواح شمسية">
-<circle class="halo" cx="500" cy="190" r="130" fill="#e5bd6c22"/><circle cx="500" cy="190" r="78" fill="#e5bd6c"/>
-<path d="M0 230Q250 160 500 220T1000 205V280H0Z" fill="#102844"/>
-<g stroke="#eef2f7" stroke-width="4" fill="none"><path d="M150 250V90M270 250V130M850 250V100"/></g>
-<g fill="#eef2f7">
-<g transform="translate(150 90)"><g class="blade"><path d="M-4 0L0-70 4 0ZM0-3L62 34 0 4ZM0 4L-62 34 0-3Z"/></g><circle r="7"/></g>
-<g transform="translate(270 130)"><g class="blade"><path d="M-3 0L0-48 3 0ZM0-2L42 24 0 3ZM0 3L-42 24 0-2Z"/></g><circle r="5"/></g>
-<g transform="translate(850 100)"><g class="blade"><path d="M-4 0L0-65 4 0ZM0-3L57 32 0 4ZM0 4L-57 32 0-3Z"/></g><circle r="7"/></g></g>
-<path d="M0 260Q300 225 600 255T1000 245V280H0Z" fill="#0a1a30"/>
-<g fill="#1d4f7c" stroke="#4fd1a5"><path d="M610 222h70l-18 36h-70zM690 222h70l-18 36h-70zM770 222h70l-18 36h-70z"/></g>
-</svg>
+</div><div class="globe"><canvas id="globe" role="img" aria-label="كرة أرضية ثلاثية الأبعاد عليها دول"></canvas><p id="gi" aria-live="polite">اسحب الكرة واضغط على أي دولة</p></div>
+</div>
+<div class="strip"><div><b>34%</b><span>من كهرباء العالم متجددة في 2025</span></div><div><b>13%</b><span>من كهرباء مصر متجددة في 2025</span></div><div><b>45%</b><span>مستهدف مصر بحلول 2028</span></div><div><b>64</b><span>دولة تقدر تقارن بينها</span></div></div>
 </header>
 
 <section id="intro">
@@ -196,6 +208,7 @@ input[type=range]{width:100%;accent-color:var(--gold)}
 <div class="card calc">
 <div><label for="kwh">الاستهلاك الشهري: <b id="kv">300</b> كيلووات ساعة</label><input type="range" id="kwh" min="50" max="1500" step="10" value="300"></div>
 <div class="out" aria-live="polite"><p>قدرة المحطة المطلوبة: <b id="kwp"></b> كيلووات</p><p>عدد الألواح تقريباً: <b id="pan"></b></p><p>انبعاثات يمكن تجنبها سنوياً: <b id="co2"></b> طن</p></div>
+<div class="roof" aria-hidden="true"><div id="roof"></div></div>
 <p class="note">حساب تقديري للتوعية بافتراض: 5.5 ساعة سطوع فعّال يومياً، كفاءة نظام 80%، لوح قدرته 550 وات، و0.45 كجم ثاني أكسيد كربون لكل كيلووات ساعة.</p>
 </div>
 </section>
@@ -258,6 +271,38 @@ footer a{color:var(--gold);margin:0 8px;display:inline-block}
 </p>
 </footer>
 
+<style>
+:root{--bg:#050807;--bg2:#0e1513;--line:#ffffff1c;--gold:#c6ff4a;--gold2:#ffffff;--green:#3df5a0;--ember:#ff7a45;--text:#f3f7f5;--mute:#9daaa5;--d:'Alexandria',Tahoma,sans-serif;--b:'Alexandria',Tahoma,sans-serif}
+body{font-weight:300;font-size:16px}h1,h2,h3{font-weight:800;line-height:1.35}
+nav{top:12px;margin:12px auto 0;width:min(1160px,calc(100% - 20px));border:1px solid var(--line);border-radius:60px;padding:10px 22px;background:#0b1110cc;backdrop-filter:blur(18px) saturate(160%)}
+nav b{color:#fff;font-weight:900;font-size:19px}nav b::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px var(--gold);margin-inline-end:9px}
+nav a{font-weight:400;font-size:14px}
+header{text-align:start;padding:40px 16px 0;background:radial-gradient(60% 55% at 18% 30%,#0f5a4655,transparent),radial-gradient(40% 40% at 90% 0,#38660f44,transparent)}
+.hero{max-width:1160px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:30px;align-items:center}
+header h1{font-size:clamp(44px,7.4vw,92px);font-weight:900;line-height:1.3;background:linear-gradient(100deg,#fff 30%,var(--green) 65%,var(--gold));-webkit-background-clip:text;background-clip:text}
+header p{margin:20px 0 26px;font-size:18px}.copy>div{border-radius:14px;font-size:14px}
+.globe{margin:0 auto;width:100%;text-align:center}.globe p{margin:0;font-size:17px}
+.strip{max-width:1160px;margin:50px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));border-block:1px solid var(--line)}
+.strip div{padding:26px 14px}.strip b{display:block;font-size:clamp(34px,5vw,56px);font-weight:900;color:var(--gold);line-height:1.3}.strip span{color:var(--mute);font-size:13px}
+.btn{border-color:var(--line);color:var(--text);padding:12px 30px;font-weight:700;margin:4px 0 4px 8px}.btn:hover{background:#80808022}
+.btn.fill{background:var(--gold);color:#07110a;box-shadow:0 8px 30px #c6ff4a40}.btn.fill:hover{background:#d8ff7d}
+section{padding:96px 16px}
+.head{text-align:start;margin-bottom:44px}.head p{margin:0;font-size:17px}
+.head h2{font-size:clamp(32px,6vw,62px);font-weight:900;color:var(--text)}.head h2::after{margin:12px 0 0;width:64px;height:6px;border-radius:6px;background:var(--green)}
+.card{background:var(--bg2);border-color:var(--line);border-radius:28px;padding:30px;box-shadow:0 20px 50px -30px #0006}.card:hover{border-color:var(--green)}
+.card h3{color:var(--text);font-size:22px}.card svg{width:56px;height:56px;margin-bottom:8px}.card.tap::after{content:"اضغط للتفاصيل ←"}
+th{color:var(--text)}.scroll{border-radius:28px}table{background:var(--bg2)}
+.stats b{color:var(--green);font-weight:900;font-size:52px}.out b{font-weight:800}
+.field{background:var(--bg)}.opts button{background:#80808012;border-radius:16px}
+.tabs button[aria-pressed=true]{background:var(--gold);color:#07110a}
+.rank li.win{background:#3df5a022;border-color:var(--green)}
+dialog{background:var(--bg2);border-color:var(--green);border-radius:28px}dialog h3{color:var(--green)}
+/* أقسام فاتحة بالتبادل */
+#intro,#ren,#world,#countries,#quiz{--bg:#f4f6f1;--bg2:#ffffff;--line:#0b201a1c;--text:#0b1512;--mute:#57655f;--gold:#0b7a4b;--gold2:#0b1512;--green:#0b9e62;--ember:#d9541f;color:var(--text);background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax);color-scheme:light}
+#quiz .btn.fill,#countries .btn.fill{background:#0b1512;color:#fff;box-shadow:none}
+footer{margin-top:0;background:#050807}
+#ren .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}
+</style>
 <script>
 const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
@@ -267,7 +312,8 @@ const flows={'شمس':['ضوء الشمس','ألواح شمسية','محوّل (
 function show(k){$('flow').replaceChildren();flows[k].forEach((s,i)=>{if(i)$('flow').append(el('i','←'));$('flow').append(el('span',s))});[...$('tabs').children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===k))}
 Object.keys(flows).forEach(k=>$('tabs').append(btn(k,()=>show(k))));show('شمس');
 
-function calc(){const k=+$('kwh').value,p=k/(30*5.5*.8);$('kv').textContent=k;$('kwp').textContent=p.toFixed(1);$('pan').textContent=Math.ceil(p/.55);$('co2').textContent=(k*12*.45/1000).toFixed(1)}
+function calc(){const k=+$('kwh').value,p=k/(30*5.5*.8);$('kv').textContent=k;$('kwp').textContent=p.toFixed(1);$('pan').textContent=Math.ceil(p/.55);$('co2').textContent=(k*12*.45/1000).toFixed(1);roof(Math.ceil(p/.55))}
+function roof(n){const r=$('roof');while(r.children.length>n)r.lastChild.remove();while(r.children.length<n)r.append(el('i'))}
 $('kwh').oninput=calc;calc();
 
 /* دول العالم: [الاسم، النسبة، السنة، المنطقة] */
@@ -311,7 +357,7 @@ function ask(box,q,head,done){
   const bs=mix(q.slice(1,5)).map(o=>btn(o,()=>pick(o),''));
   opts.append(...bs);box.replaceChildren(...head,el('p',q[0],'q'),opts);
   let over=false;
-  function pick(o){if(over)return;over=true;bs.forEach(b=>{b.disabled=true;if(b.textContent===q[1])b.className='ok';else if(b.textContent===o)b.className='no'});done(o===q[1])}
+  function pick(o){if(over)return;over=true;bs.forEach(b=>{b.disabled=true;if(b.textContent===q[1])b.className='ok';else if(b.textContent===o)b.className='no'});if(o===q[1])party(40);done(o===q[1])}
   return ()=>pick(null);
 }
 
@@ -373,9 +419,44 @@ function finish(ps){
   const list=el('ol',null,'rank');r.forEach(p=>{const li=el('li',null,p.s===top?'win':'');li.append(el('span',p.n),el('span',`${p.s} نقطة`));list.append(li)});
   const d=el('div',null,'center');d.append(btn('مسابقة جديدة',setup,'btn fill'));
   $('game').replaceChildren(el('p',top===0?'انتهت المسابقة دون نقاط':win.length>1?'تعادل بين: '+win.map(p=>p.n).join(' و '):'الفائز: '+win[0].n,'q center'),list,d);
+  if(top)party(160);
   save(load().concat(ps).sort((a,b)=>b.s-a.s).slice(0,10));hall();
 }
 practice();setup();hall();
+/* مؤثرات */
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function party(n){if(calm)return;for(let i=0;i<n;i++){const b=el('i',null,'bit');b.style.cssText=`left:${Math.random()*100}vw;background:${['#c6ff4a','#3df5a0','#e8855b','#ffffff'][i%4]};--x:${Math.random()*200-100}px;animation-delay:${Math.random()*.6}s`;document.body.append(b);setTimeout(()=>b.remove(),3200)}}
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('button,.btn');if(!b||calm)return;const r=b.getBoundingClientRect(),d=el('span',null,'rip');d.style.left=e.clientX-r.left+'px';d.style.top=e.clientY-r.top+'px';b.append(d);setTimeout(()=>d.remove(),600)});
+addEventListener('scroll',()=>{$('prog').style.transform=`scaleX(${scrollY/(document.documentElement.scrollHeight-innerHeight)})`},{passive:true});
+document.querySelectorAll('.card:not(.box):not(.calc)').forEach(c=>{if(calm||c.querySelector('select'))return;
+  c.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(700px) rotateX(${-y*10}deg) rotateY(${x*10}deg) translateY(-4px)`});
+  c.addEventListener('pointerleave',()=>c.style.transform='')});
+
+const MORE={'الفحم':['يُطحن الفحم ويُحرق، فيغلي الماء، ويدير البخار التوربينة.','يمثل نحو ثلث كهرباء العالم.'],'البترول':['يُفصل الخام في أبراج التكرير حسب درجة غليان كل منتج.','يدخل في صناعات كثيرة غير الوقود.'],'الغاز الطبيعي':['تحرق المحطة الغاز فتدير الغازات الساخنة التوربينة.','المصدر الأول لكهرباء مصر.'],'الطاقة النووية':['ينشطر اليورانيوم فيطلق حرارة تنتج البخار.','الضبعة أول محطة نووية مصرية.'],'الشمسية':['تحرر فوتونات الضوء إلكترونات في خلايا السيليكون فيسري تيار.','الألواح تعمل في الغيوم أيضاً ولكن بقدرة أقل.'],'الرياح':['ريش التوربينة تشبه أجنحة الطائرة فيدفعها الهواء للدوران.','قدرة الرياح تتضاعف نحو 8 مرات إذا تضاعفت سرعتها.'],'المائية':['يسقط الماء من ارتفاع فيحول طاقة الوضع إلى حركة.','أكبر مصدر متجدد للكهرباء في العالم.'],'حرارة باطن الأرض':['تُحفر آبار عميقة لاستخراج البخار الساخن.','تعمل ليلاً ونهاراً دون اعتماد على الطقس.'],'الكتلة الحيوية':['تتخمر المخلفات بدون أكسجين فتنتج الميثان.','تحل مشكلة المخلفات وتنتج طاقة وسماداً.'],'المد والجزر':['يُحجز الماء عند المد ثم يمر خلال التوربينات.','مواعيده يمكن التنبؤ بها بدقة.']};
+const dlg=el('dialog');document.body.append(dlg);dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+document.querySelectorAll('article.card').forEach(c=>{const n=c.querySelector('h3').textContent;c.classList.add('tap');c.tabIndex=0;c.setAttribute('role','button');
+  const open=()=>{dlg.replaceChildren(el('h3',n),el('p',c.querySelector('p').textContent),el('p','كيف تعمل؟ '+MORE[n][0]),el('p','هل تعلم؟ '+MORE[n][1]),btn('إغلاق',()=>dlg.close(),'btn fill'));dlg.showModal()};
+  c.onclick=open;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}}});
+
+/* الكرة الأرضية */
+(function(){const cv=$('globe'),x=cv.getContext('2d'),S=600;cv.width=cv.height=S;const R=250,rad=Math.PI/180;
+const M=[['مصر',26,30],['السعودية',24,45],['الصين',35,103],['الهند',22,79],['اليابان',36,138],['ألمانيا',51,10],['النرويج',61,9],['كينيا',0,38],['جنوب أفريقيا',-29,24],['البرازيل',-10,-52],['الولايات المتحدة',39,-98],['كندا',56,-106],['أستراليا',-25,134]];
+const dots=[];for(let i=0;i<900;i++){const y=1-2*(i+.5)/900,r=Math.sqrt(1-y*y),a=i*2.39996;dots.push([r*Math.sin(a),y,r*Math.cos(a)])}
+let ry=-30*rad,rx=.35,drag=null,moved=0,sel=0,hit=[];
+function P([px,py,pz]){const a=px*Math.cos(ry)+pz*Math.sin(ry),c=-px*Math.sin(ry)+pz*Math.cos(ry),b=py*Math.cos(rx)-c*Math.sin(rx),d=py*Math.sin(rx)+c*Math.cos(rx);return [S/2+a*R,S/2-b*R,d]}
+const V=(la,lo)=>[Math.cos(la*rad)*Math.sin(lo*rad),Math.sin(la*rad),Math.cos(la*rad)*Math.cos(lo*rad)];
+function draw(){x.clearRect(0,0,S,S);const g=x.createRadialGradient(230,210,20,300,300,R+40);g.addColorStop(0,'#12463c');g.addColorStop(.85,'#07110f');g.addColorStop(.87,'#3df5a044');g.addColorStop(1,'#0000');x.fillStyle=g;x.beginPath();x.arc(300,300,R+40,0,7);x.fill();
+  for(const p of dots){const[a,b,z]=P(p);x.fillStyle=`rgba(61,245,160,${z>0?.2+z*.6:.05})`;x.fillRect(a,b,3,3)}
+  x.strokeStyle='#3df5a044';for(let la=-60;la<=60;la+=30){x.beginPath();let on=false;for(let lo=0;lo<=360;lo+=6){const[a,b,z]=P(V(la,lo));if(z>0){on?x.lineTo(a,b):x.moveTo(a,b);on=true}else on=false}x.stroke()}
+  hit=[];x.font='700 20px Tajawal,sans-serif';x.textAlign='center';
+  M.forEach((m,i)=>{const[a,b,z]=P(V(m[1],m[2]));if(z<.15)return;hit.push([a,b,i]);x.fillStyle=i===sel?'#ffffff':'#c6ff4a';x.beginPath();x.arc(a,b,i===sel?11:7,0,7);x.fill();if(i===sel||z>.8)x.fillText(m[0],a,b-16)})}
+cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];moved=0;try{cv.setPointerCapture(e.pointerId)}catch(_){}};
+cv.onpointermove=e=>{if(!drag)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];ry+=dx*.008;rx=Math.max(-1.2,Math.min(1.2,rx+dy*.008));moved+=Math.abs(dx)+Math.abs(dy);drag=[e.clientX,e.clientY];draw()};
+cv.onpointercancel=()=>drag=null;
+cv.onpointerup=e=>{drag=null;if(moved>8)return;const r=cv.getBoundingClientRect(),k=S/r.width,a=(e.clientX-r.left)*k,b=(e.clientY-r.top)*k;const h=hit.find(h=>Math.hypot(h[0]-a,h[1]-b)<30);if(!h)return;sel=h[2];const c=C.find(c=>c[0]===M[sel][0]);$('gi').textContent=`${c[0]}: ${c[1]}% من الكهرباء متجددة`;draw()};
+draw();if(!calm)(function spin(){if(!drag){ry+=.002;draw()}requestAnimationFrame(spin)})();
+})();
+
 </script>
 </body>
 </html>
